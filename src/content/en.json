@@ -431,11 +431,6 @@
           "text": "Grid resistors are made from stainless steel sheets. A current path — most commonly S-shaped — is punched into the sheet to obtain the required resistance, and the elements are reinforced with stainless steel sheets. Other punched patterns are also available."
         },
         {
-          "type": "figure",
-          "img": "journal/grid-element-designs.jpg",
-          "caption": "Grid element designs: the punched pattern sets the current path and the resistance"
-        },
-        {
           "type": "p",
           "text": "In the assembly, ceramic insulators separate the elements from each other, and the elements are connected by spot-welded strips."
         },
@@ -443,6 +438,11 @@
           "type": "figure",
           "img": "journal/grid-element-ceramic-bushing.jpg",
           "caption": "Grid elements separated by ceramic bushings"
+        },
+        {
+          "type": "figure",
+          "img": "journal/grid-element-designs.jpg",
+          "caption": "Grid element designs: the punched pattern sets the current path and the resistance"
         },
         { "type": "h2", "text": "The key difference: inductance" },
         {
