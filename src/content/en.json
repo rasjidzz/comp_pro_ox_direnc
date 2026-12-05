@@ -7,6 +7,7 @@
     "about": "About",
     "products": "Products",
     "applications": "Applications",
+    "journal": "Journal Tech Write-Up",
     "contact": "Contact",
     "cta": "Request a Quote",
     "menu": "Menu"
@@ -50,6 +51,10 @@
     "contact": {
       "title": "Contact",
       "description": "Contact PT GRID Resistor Indonesia at The CEO Building, Jl. TB. Simatupang, Jakarta Selatan."
+    },
+    "journal": {
+      "title": "Journal Tech Write-Up",
+      "description": "Technical write-ups on power resistor construction, selection and application from PT GRID Resistor Indonesia, sole agent of Öz Direnç."
     },
     "notFound": {
       "title": "Page not found",
@@ -372,6 +377,56 @@
         {
           "img": "products/dynamic-braking.jpg",
           "caption": "80 kW dynamic braking resistor"
+        }
+      ]
+    }
+  },
+  "journalPage": {
+    "title": "Journal Tech Write-Up",
+    "lead": "Technical notes on how power resistors are built, how to choose them and where they are used.",
+    "readMore": "Read write-up",
+    "minRead": "min read",
+    "source": "Source",
+    "backToJournal": "All write-ups",
+    "moreArticles": "More write-ups",
+    "relatedProducts": "Related products",
+    "ctaTitle": "Need help with a specification?",
+    "ctaText": "Tell us your application and ratings, and our team will help you choose the right resistor."
+  },
+  "journal": {
+    "edgewound-vs-solid-grid": {
+      "title": "Edgewound vs Solid Grid Resistors",
+      "category": "Resistor technology",
+      "date": "2026-12-05",
+      "source": "Öz Direnç technical notes",
+      "summary": "How edgewound and grid resistor elements are built, how they differ in current rating and inductance, and why that matters when specifying a neutral grounding resistor.",
+      "cover": "journal/grid-element-designs.jpg",
+      "products": ["neutral-grounding-resistors", "loadbanks", "motor-starting-resistors"],
+      "body": [
+        { "type": "p", "text": "The resistor element is the part of a power resistor that actually carries the current and turns it into heat. Two element types are widely used: edgewound and solid grid. Both are made from stainless steel, but they are built very differently — and that changes how they behave electrically." },
+        { "type": "h2", "text": "Edgewound resistors" },
+        { "type": "p", "text": "Edgewound resistors are produced from stainless steel alloy strips that are wound on edge into a long spring. The spring is then installed onto a toothed or smooth ceramic insulating core." },
+        { "type": "figure", "img": "journal/edgewound-element-ceramic-core.jpg", "caption": "Edgewound elements on ceramic cores; inset: a single edgewound element" },
+        { "type": "p", "text": "Edgewound resistor elements are generally good for currents up to about 100 A, because higher currents require larger cross-sections than a wound strip can practically offer." },
+        { "type": "h2", "text": "Solid grid resistors" },
+        { "type": "p", "text": "Grid resistors are made from stainless steel sheets. A current path — most commonly S-shaped — is punched into the sheet to obtain the required resistance, and the elements are reinforced with stainless steel sheets. Other punched patterns are also available." },
+        { "type": "figure", "img": "journal/grid-element-designs.jpg", "caption": "Grid element designs: the punched pattern sets the current path and the resistance" },
+        { "type": "p", "text": "In the assembly, ceramic insulators separate the elements from each other, and the elements are connected by spot-welded strips." },
+        { "type": "figure", "img": "journal/grid-element-ceramic-bushing.jpg", "caption": "Grid elements separated by ceramic bushings" },
+        { "type": "h2", "text": "The key difference: inductance" },
+        { "type": "p", "text": "One of the biggest differences between the two is inductance. Grid resistors have negligible inductance — they are practically purely resistive. Edgewound resistors, on the other hand, have considerable inductance because of their wound coil structure." },
+        { "type": "callout", "text": "This matters for neutral grounding resistors (NGRs): most clients do not want inductance when specifying an NGR." },
+        { "type": "h2", "text": "At a glance" },
+        {
+          "type": "table",
+          "head": ["", "Edgewound", "Solid grid"],
+          "rows": [
+            ["Material", "Stainless steel alloy strip", "Stainless steel sheet"],
+            ["Construction", "Strip wound on edge into a long spring, installed on a toothed or smooth ceramic core", "Current path (mostly S-shaped) punched into the sheet; elements reinforced with stainless steel sheets"],
+            ["Insulation and connection", "Ceramic insulating core", "Ceramic insulators between elements; spot-welded connecting strips"],
+            ["Current", "Generally up to about 100 A", "Not limited by a wound strip's cross-section"],
+            ["Inductance", "Considerable, due to the coil structure", "Negligible — practically purely resistive"]
+          ]
         }
       ]
     }

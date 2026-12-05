@@ -10,6 +10,9 @@ const PRODUCT_ORDER = [
   'dynamic-braking-resistors',
 ];
 
+// Journal write-ups, newest first. Each slug needs an entry under `journal` in every content file.
+const JOURNAL_ORDER = ['edgewound-vs-solid-grid'];
+
 // ---------- shared sections ----------
 
 const pageHeader = (title, lead, crumbs = '') => `
@@ -330,6 +333,147 @@ ${pageHeader(p.title, p.lead)}
 </section>`;
 };
 
+// ---------- journal ----------
+
+const journalDate = (c, iso) =>
+  new Date(iso + 'T00:00:00Z').toLocaleDateString(c.lang === 'id' ? 'id-ID' : 'en-GB', {
+    day: 'numeric',
+    month: 'long',
+    year: 'numeric',
+    timeZone: 'UTC',
+  });
+
+// Reading time from the words in the body (≈200 words per minute).
+const readingTime = (a) => {
+  const text = a.body
+    .map((b) => [b.text, b.caption, ...(b.items || []), ...(b.head || []), ...(b.rows || []).flat()].join(' '))
+    .join(' ');
+  return Math.max(1, Math.round(text.split(/\s+/).filter(Boolean).length / 200));
+};
+
+const journalMeta = (c, a) =>
+  `<time datetime="${esc(a.date)}">${esc(journalDate(c, a.date))}</time><span aria-hidden="true">·</span><span>${readingTime(a)} ${esc(c.t.journalPage.minRead)}</span>`;
+
+const journalCard = (c, slug) => {
+  const a = c.t.journal[slug];
+  return `
+  <article class="card journal-card reveal">
+    <a href="${c.link('journal:' + slug)}">
+      <div class="card-media"><img src="${c.img(a.cover)}" alt="" loading="lazy"></div>
+      <div class="card-body">
+        <p class="eyebrow">${esc(a.category)}</p>
+        <h3>${esc(a.title)}</h3>
+        <p>${esc(a.summary)}</p>
+        <p class="journal-meta">${journalMeta(c, a)}</p>
+        <span class="link-arrow">${esc(c.t.journalPage.readMore)} ${icons.arrow}</span>
+      </div>
+    </a>
+  </article>`;
+};
+
+// One renderer per body block type used in content `journal.*.body`.
+const articleBlock = (c, b) => {
+  switch (b.type) {
+    case 'p':
+      return `<p>${esc(b.text)}</p>`;
+    case 'h2':
+      return `<h2 class="sub-title">${esc(b.text)}</h2>`;
+    case 'list':
+      return checkList(b.items);
+    case 'callout':
+      return `<aside class="callout">${icons.shield}<p>${esc(b.text)}</p></aside>`;
+    case 'figure':
+      return `
+      <figure class="article-figure">
+        <button type="button" class="zoom" data-full="${c.img(b.img)}" data-caption="${esc(b.caption)}">
+          <img src="${c.img(b.img)}" alt="${esc(b.caption)}" loading="lazy">
+        </button>
+        <figcaption>${esc(b.caption)}</figcaption>
+      </figure>`;
+    case 'table':
+      return `
+      <div class="table-wrap">
+        <table class="spec-table">
+          <thead><tr>${b.head.map((h) => `<th scope="col">${esc(h)}</th>`).join('')}</tr></thead>
+          <tbody>${b.rows
+            .map((r) => `<tr><th scope="row">${esc(r[0])}</th>${r.slice(1).map((d) => `<td>${esc(d)}</td>`).join('')}</tr>`)
+            .join('')}</tbody>
+        </table>
+      </div>`;
+    default:
+      throw new Error(`Unknown journal block type: ${b.type}`);
+  }
+};
+
+const journal = (c) => {
+  const j = c.t.journalPage;
+  return `
+${pageHeader(j.title, j.lead)}
+<section class="section">
+  <div class="container">
+    <div class="card-grid">${JOURNAL_ORDER.map((s) => journalCard(c, s)).join('')}</div>
+  </div>
+</section>`;
+};
+
+const article = (slug) => (c) => {
+  const a = c.t.journal[slug];
+  const j = c.t.journalPage;
+  const crumbs = `<nav class="crumbs" aria-label="Breadcrumb"><a href="${c.link('journal')}">${esc(c.t.nav.journal)}</a><span>/</span><span aria-current="page">${esc(a.title)}</span></nav>`;
+  const others = JOURNAL_ORDER.filter((s) => s !== slug).slice(0, 3);
+  return `
+<section class="page-header article-header">
+  <div class="container article-col">
+    ${crumbs}
+    <p class="eyebrow eyebrow-light">${esc(a.category)}</p>
+    <h1>${esc(a.title)}</h1>
+    <p class="lead">${esc(a.summary)}</p>
+    <p class="journal-meta">${journalMeta(c, a)}${a.source ? `<span aria-hidden="true">·</span><span>${esc(j.source)}: ${esc(a.source)}</span>` : ''}</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container article-col">
+    <article class="prose article-body">
+      ${a.body.map((b) => articleBlock(c, b)).join('')}
+    </article>
+    <aside class="panel article-cta">
+      <h2 class="sub-title">${esc(j.ctaTitle)}</h2>
+      <p>${esc(j.ctaText)}</p>
+      <a class="btn btn-primary" href="${c.link('contact')}">${esc(c.t.nav.cta)} ${icons.arrow}</a>
+    </aside>
+  </div>
+</section>
+${
+  a.products && a.products.length
+    ? `
+<section class="section section-alt">
+  <div class="container">
+    <div class="section-head row">
+      <h2 class="section-title">${esc(j.relatedProducts)}</h2>
+      <a class="link-arrow" href="${c.link('products')}">${esc(c.t.common.backToProducts)} ${icons.arrow}</a>
+    </div>
+    <div class="card-grid">${a.products.map((s) => productCard(c, s)).join('')}</div>
+  </div>
+</section>`
+    : ''
+}
+${
+  others.length
+    ? `
+<section class="section">
+  <div class="container">
+    <div class="section-head row">
+      <h2 class="section-title">${esc(j.moreArticles)}</h2>
+      <a class="link-arrow" href="${c.link('journal')}">${esc(j.backToJournal)} ${icons.arrow}</a>
+    </div>
+    <div class="card-grid">${others.map((s) => journalCard(c, s)).join('')}</div>
+  </div>
+</section>`
+    : ''
+}`;
+};
+
 const notFound = (c) => `
 <section class="page-header not-found">
   <div class="container">
@@ -352,6 +496,13 @@ const pages = [
     active: 'products',
   })),
   { key: 'applications', path: 'applications.html', render: applications },
+  { key: 'journal', path: 'journal.html', render: journal },
+  ...JOURNAL_ORDER.map((slug) => ({
+    key: 'journal:' + slug,
+    path: `journal/${slug}.html`,
+    render: article(slug),
+    active: 'journal',
+  })),
   { key: 'contact', path: 'contact.html', render: contact },
   { key: 'notFound', path: '404.html', render: notFound, noindex: true },
 ];

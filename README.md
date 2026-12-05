@@ -24,7 +24,7 @@ referensi/          # materi sumber (pptx, docx)
 node build.js
 ```
 
-Hasilnya ada di `dist/` (23 halaman HTML, sitemap.xml, robots.txt, .htaccess).
+Hasilnya ada di `dist/` (27 halaman HTML, sitemap.xml, robots.txt, .htaccess).
 
 Preview lokal:
 
@@ -39,6 +39,12 @@ python -m http.server 8000
 - **Teks**: ubah `src/content/en.json` dan `src/content/id.json`, lalu jalankan build ulang.
 - **Gambar produk**: taruh file di `src/assets/img/products/`, lalu rujuk path-nya di field `img` / `gallery` pada JSON.
 - **Logo klien**: `src/assets/img/clients/` dan daftar `clients` di `src/lib.js`.
+- **Journal Tech Write-Up** (`journal.html`, `journal/<slug>.html`):
+  1. Taruh gambar di `src/assets/img/journal/`.
+  2. Tambahkan entri `journal.<slug>` di `en.json` **dan** `id.json` (title, category, date `YYYY-MM-DD`, source, summary, cover, products, body).
+     Blok `body` yang didukung: `p`, `h2`, `figure` (img + caption), `list` (items), `callout`, `table` (head + rows).
+  3. Tambahkan `<slug>` ke `JOURNAL_ORDER` di `src/pages.js` (urutan terbaru di depan), lalu build ulang.
+  Materi sumber disimpan di `referensi/journal-tech-writeup/<NamaJurnal>/`.
 - **Halaman baru**: tambahkan renderer dan entri di array `pages` pada `src/pages.js`.
 - **Domain**: konstanta `SITE_URL` di `build.js` (dipakai untuk canonical, hreflang, sitemap).
 

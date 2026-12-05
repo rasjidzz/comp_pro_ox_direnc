@@ -15,7 +15,7 @@
     document.addEventListener('keydown', function (e) {
       if (e.key === 'Escape') setOpen(false);
     });
-    window.matchMedia('(min-width: 960px)').addEventListener('change', function () {
+    window.matchMedia('(min-width: 1100px)').addEventListener('change', function () {
       setOpen(false);
     });
   }
