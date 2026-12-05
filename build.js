@@ -26,6 +26,10 @@ function meta(t, page) {
     const p = t.products[page.key.slice(8)];
     return { title: `${p.name} — ${p.full}`, description: p.summary };
   }
+  if (page.key.startsWith('journal:')) {
+    const a = t.journal[page.key.slice(8)];
+    return { title: a.title, description: a.summary };
+  }
   return t.meta[page.key];
 }
 

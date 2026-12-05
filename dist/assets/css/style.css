@@ -116,11 +116,11 @@ a:hover .link-arrow .icon, .link-arrow:hover .icon { transform: translateX(4px);
 .main-nav a[aria-current="page"] { color: var(--red); }
 .nav-cta { margin-top: 16px; width: 100%; justify-content: center; }
 
-@media (min-width: 960px) {
+@media (min-width: 1100px) {
   .nav-toggle { display: none; }
   .main-nav { position: static; display: flex !important; align-items: center; gap: 28px; padding: 0; border: 0; box-shadow: none; background: none; }
   .main-nav ul { display: flex; gap: 26px; }
-  .main-nav li a { padding: 6px 0; border: 0; position: relative; }
+  .main-nav li a { padding: 6px 0; border: 0; position: relative; white-space: nowrap; }
   .main-nav li a::after { content: ''; position: absolute; left: 0; right: 0; bottom: -4px; height: 2px; background: var(--red); transform: scaleX(0); transition: transform .2s; }
   .main-nav li a:hover { text-decoration: none; }
   .main-nav li a:hover::after, .main-nav a[aria-current="page"]::after { transform: scaleX(1); }
@@ -339,6 +339,33 @@ a:hover .link-arrow .icon, .link-arrow:hover .icon { transform: translateX(4px);
 .contact-line a { color: var(--ink); font-weight: 500; overflow-wrap: anywhere; }
 .contact-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px; }
 .contact-actions .btn { overflow-wrap: anywhere; }
+
+/* ---------- journal ---------- */
+.journal-card .card-media img { object-fit: cover; padding: 0; }
+.journal-meta { display: flex; flex-wrap: wrap; gap: 4px 10px; font-size: .85rem; color: var(--muted); }
+.card-body .journal-meta { margin: -.25em 0 1em; font-size: .85rem; }
+.article-header::after { display: none; }
+.article-header h1 { font-size: clamp(2.2rem, 5vw, 3.4rem); }
+.article-header .journal-meta { color: #9fb0c5; margin: 20px 0 0; }
+.article-col { max-width: 840px; }
+.article-body > p { font-size: 1.05rem; }
+.article-body .sub-title { margin-top: 1.6em; }
+.article-figure { margin: 28px 0; }
+.article-figure .zoom img { aspect-ratio: auto; object-fit: contain; }
+.article-figure figcaption { margin-top: 10px; font-size: .9rem; color: var(--muted); }
+.callout {
+  display: flex; gap: 14px; align-items: flex-start; margin: 24px 0; padding: 20px 22px;
+  background: var(--navy-800); border-left: 4px solid var(--red); border-radius: var(--radius);
+}
+.callout .icon { width: 28px; height: 28px; color: #ff7a80; }
+.prose .callout p { margin: 0; color: #fff; font-weight: 500; }
+.table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: var(--radius); }
+.spec-table { width: 100%; min-width: 560px; border-collapse: collapse; font-size: .95rem; }
+.spec-table th, .spec-table td { padding: 12px 16px; text-align: left; vertical-align: top; border-bottom: 1px solid var(--line); }
+.spec-table thead th { background: var(--navy-800); color: #fff; font-family: var(--font-head); font-size: 1.1rem; text-transform: uppercase; letter-spacing: .04em; }
+.spec-table tbody th { width: 24%; background: var(--bg-alt); color: var(--navy-800); font-weight: 600; }
+.spec-table tbody tr:last-child > * { border-bottom: 0; }
+.article-cta { margin-top: 48px; }
 
 /* ---------- 404 ---------- */
 .not-found { text-align: center; padding: 100px 0; }

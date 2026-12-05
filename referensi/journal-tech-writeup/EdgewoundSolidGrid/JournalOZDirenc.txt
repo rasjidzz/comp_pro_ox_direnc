@@ -1,0 +1,11 @@
+EDGEWOUND VS SOLID GRID 
+
+Edgewound resistors are produced from stainless steel alloy strips are wound on edge into a long spring then installed onto a toothed or smooth ceramic insulating core.
+
+The Grid resistors are made from stainless steel sheets, mostly a S-shaped current path(others are also available see attached photo) is punched onto the sheet to obtain the resistance and 
+the elements are reinforced with stainless steel sheets Ceramic insulators separate the elements from each other, elements are connected by spot welded strips.
+
+Edgewound Resistor elements are generally good up to 100 A, because higher currents require larger cross sections.
+
+One of the biggest difference is that grid resistors have negligible inductance(purely resistive) but edgewound resistors have considerable inductance due to their wound coil structure.
+Most clients donot want inductance when specifying NGRs.

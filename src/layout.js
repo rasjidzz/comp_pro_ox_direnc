@@ -1,7 +1,7 @@
 // Page shell: <head>, header with navigation and language switch, footer.
 const { esc, lines, telHref, icons } = require('./lib');
 
-const NAV = ['home', 'about', 'products', 'applications', 'contact'];
+const NAV = ['home', 'about', 'products', 'applications', 'journal', 'contact'];
 
 module.exports = function layout(ctx) {
   const { t, lang, root, link, altLink, active, body, title, description, canonical, alternates } = ctx;

@@ -7,6 +7,7 @@
     "about": "Tentang Kami",
     "products": "Produk",
     "applications": "Aplikasi",
+    "journal": "Jurnal Teknis",
     "contact": "Kontak",
     "cta": "Minta Penawaran",
     "menu": "Menu"
@@ -50,6 +51,10 @@
     "contact": {
       "title": "Kontak",
       "description": "Hubungi PT GRID Resistor Indonesia di The CEO Building, Jl. TB. Simatupang, Jakarta Selatan."
+    },
+    "journal": {
+      "title": "Jurnal Teknis",
+      "description": "Tulisan teknis tentang konstruksi, pemilihan dan aplikasi resistor daya dari PT GRID Resistor Indonesia, agen tunggal Öz Direnç."
     },
     "notFound": {
       "title": "Halaman tidak ditemukan",
@@ -365,6 +370,56 @@
         {
           "img": "products/dynamic-braking.jpg",
           "caption": "Dynamic braking resistor 80 kW"
+        }
+      ]
+    }
+  },
+  "journalPage": {
+    "title": "Jurnal Teknis",
+    "lead": "Catatan teknis tentang cara resistor daya dibuat, cara memilihnya dan di mana digunakan.",
+    "readMore": "Baca tulisan",
+    "minRead": "menit baca",
+    "source": "Sumber",
+    "backToJournal": "Semua tulisan",
+    "moreArticles": "Tulisan lainnya",
+    "relatedProducts": "Produk terkait",
+    "ctaTitle": "Butuh bantuan menyusun spesifikasi?",
+    "ctaText": "Sampaikan aplikasi dan rating yang Anda butuhkan, tim kami akan membantu memilih resistor yang tepat."
+  },
+  "journal": {
+    "edgewound-vs-solid-grid": {
+      "title": "Resistor Edgewound vs Solid Grid",
+      "category": "Teknologi resistor",
+      "date": "2026-12-05",
+      "source": "Catatan teknis Öz Direnç",
+      "summary": "Bagaimana elemen resistor edgewound dan grid dibuat, perbedaan rating arus dan induktansinya, serta mengapa hal itu penting saat menyusun spesifikasi neutral grounding resistor.",
+      "cover": "journal/grid-element-designs.jpg",
+      "products": ["neutral-grounding-resistors", "loadbanks", "motor-starting-resistors"],
+      "body": [
+        { "type": "p", "text": "Elemen resistor adalah bagian dari resistor daya yang benar-benar mengalirkan arus dan mengubahnya menjadi panas. Ada dua jenis elemen yang banyak digunakan: edgewound dan solid grid. Keduanya terbuat dari baja tahan karat (stainless steel), tetapi konstruksinya sangat berbeda — dan hal ini memengaruhi karakter listriknya." },
+        { "type": "h2", "text": "Resistor edgewound" },
+        { "type": "p", "text": "Resistor edgewound dibuat dari strip paduan stainless steel yang digulung pada sisi tepinya (on edge) menjadi pegas panjang. Pegas tersebut kemudian dipasang pada inti isolator keramik yang bergerigi atau polos." },
+        { "type": "figure", "img": "journal/edgewound-element-ceramic-core.jpg", "caption": "Elemen edgewound pada inti keramik; sisipan: satu elemen edgewound" },
+        { "type": "p", "text": "Elemen resistor edgewound umumnya sesuai untuk arus hingga sekitar 100 A, karena arus yang lebih tinggi membutuhkan penampang yang lebih besar daripada yang dapat diberikan oleh strip yang digulung." },
+        { "type": "h2", "text": "Resistor solid grid" },
+        { "type": "p", "text": "Resistor grid dibuat dari lembaran stainless steel. Jalur arus — umumnya berbentuk S — dipunch pada lembaran untuk mendapatkan nilai resistansi yang dibutuhkan, dan elemen diperkuat dengan lembaran stainless steel. Pola punch lainnya juga tersedia." },
+        { "type": "p", "text": "Dalam perakitannya, isolator keramik memisahkan elemen satu dengan lainnya, dan elemen-elemen dihubungkan dengan strip yang dilas titik (spot weld)." },
+        { "type": "figure", "img": "journal/grid-element-ceramic-bushing.jpg", "caption": "Elemen grid yang dipisahkan oleh bushing keramik" },
+        { "type": "figure", "img": "journal/grid-element-designs.jpg", "caption": "Desain elemen grid: pola punch menentukan jalur arus dan nilai resistansi" },
+        { "type": "h2", "text": "Perbedaan utama: induktansi" },
+        { "type": "p", "text": "Salah satu perbedaan terbesar di antara keduanya adalah induktansi. Resistor grid memiliki induktansi yang dapat diabaikan — praktis murni resistif. Sebaliknya, resistor edgewound memiliki induktansi yang cukup besar karena strukturnya yang berupa kumparan." },
+        { "type": "callout", "text": "Hal ini penting untuk neutral grounding resistor (NGR): sebagian besar klien tidak menginginkan adanya induktansi saat menyusun spesifikasi NGR." },
+        { "type": "h2", "text": "Ringkasan perbandingan" },
+        {
+          "type": "table",
+          "head": ["", "Edgewound", "Solid grid"],
+          "rows": [
+            ["Material", "Strip paduan stainless steel", "Lembaran stainless steel"],
+            ["Konstruksi", "Strip digulung pada sisi tepinya menjadi pegas panjang, dipasang pada inti keramik bergerigi atau polos", "Jalur arus (umumnya berbentuk S) dipunch pada lembaran; elemen diperkuat lembaran stainless steel"],
+            ["Isolasi dan sambungan", "Inti isolator keramik", "Isolator keramik di antara elemen; strip penghubung dilas titik"],
+            ["Arus", "Umumnya hingga sekitar 100 A", "Tidak dibatasi penampang strip yang digulung"],
+            ["Induktansi", "Cukup besar, karena struktur kumparan", "Dapat diabaikan — praktis murni resistif"]
+          ]
         }
       ]
     }
